@@ -1,7 +1,7 @@
 {
-  "name": "banknote",
+  "name": "banknotez",
   "version": "0.3.0",
-  "description": "Module for handling currency formatting.",
+  "description": "Module for handling currency formatting. Fork of the original banknote library with updates and improvements.",
   "main": "index.js",
   "scripts": {
     "update-cldr-data": "node update",
@@ -13,12 +13,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com:zalando/banknote.git"
+    "url": "https://github.com/kulturkombinat-bunker/banknotez.git"
   },
   "keywords": [
-    "i18n"
+    "i18n",
+    "currency",
+    "formatting",
+    "internationalization",
+    "money",
+    "banknote"
   ],
-  "author": "Dmitriy Kubyshkin <dmitriy.kubyshkin@zalando.de>",
+  "author": "kulturkombinat-bunker",
+  "contributors": [
+    "Dmitriy Kubyshkin <dmitriy.kubyshkin@zalando.de> (original author)"
+  ],
   "license": "MIT",
   "devDependencies": {
     "benchmark": "^2.1.4",

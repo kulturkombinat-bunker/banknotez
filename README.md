@@ -1,12 +1,12 @@
-# Banknote
-[![NPM](https://nodei.co/npm/banknote.png)](https://npmjs.org/package/banknote)
+# Banknotez
+[![NPM](https://nodei.co/npm/banknotez.png)](https://npmjs.org/package/banknotez)
 
-Banknote is a small, easy-to-use JavaScript library that provides a simple way to format monetary amounts in multiple locales and currencies. It’s mainly targeted at Node.js, but also works in the browser (if needed) with module bundlers like [Webpack](https://webpack.github.io/) and [Browserify](http://browserify.org/).
+Banknotez is a small, easy-to-use JavaScript library that provides a simple way to format monetary amounts in multiple locales and currencies. It's mainly targeted at Node.js, but also works in the browser (if needed) with module bundlers like [Webpack](https://webpack.github.io/) and [Browserify](http://browserify.org/).
 
+This is a maintained fork of the original [banknote](https://github.com/zalando-incubator/banknote) library by Zalando, with updates and improvements.
 
-![build](https://github.com/zalando-incubator/banknote/actions/workflows/build.yml/badge.svg)
-[![downloads](https://img.shields.io/npm/dt/banknote.svg)](https://npmjs.org/package/banknote?cacheSeconds=3600)
-[![version](https://img.shields.io/npm/v/banknote.svg)](https://npmjs.org/package/banknote?cacheSeconds=3600)
+[![downloads](https://img.shields.io/npm/dt/banknotez.svg)](https://npmjs.org/package/banknotez?cacheSeconds=3600)
+[![version](https://img.shields.io/npm/v/banknotez.svg)](https://npmjs.org/package/banknotez?cacheSeconds=3600)
 
 ## Features
 
@@ -29,10 +29,10 @@ If you want to do more than just format monetary amounts, and you are open to ch
 If your app only uses one locale, then the code is very straightforward:
 
 ```js
-var banknote = require('banknote');
-var formattingOptions = banknote.formattingForLocale('en-US');
+var banknotez = require('banknotez');
+var formattingOptions = banknotez.formattingForLocale('en-US');
 
-console.log(banknote.formatSubunitAmount(123456, formattingOptions));
+console.log(banknotez.formatSubunitAmount(123456, formattingOptions));
 // "$1,234.56"
 ```
 
@@ -41,10 +41,10 @@ console.log(banknote.formatSubunitAmount(123456, formattingOptions));
 For some applications, you’ll need a way to specify different currencies without changing number-formatting rules. Here’s an example of the “en” number-formatting rules, but with Euro:
 
 ```js
-var banknote = require('banknote');
-var formattingOptions = banknote.formattingForLocale('en-US', 'EUR');
+var banknotez = require('banknotez');
+var formattingOptions = banknotez.formattingForLocale('en-US', 'EUR');
 
-console.log(banknote.formatSubunitAmount(123456, formattingOptions));
+console.log(banknotez.formatSubunitAmount(123456, formattingOptions));
 // "€1,234.56"
 ```
 
@@ -54,10 +54,10 @@ Quite often, you have to change a locale based on an incoming request or some ot
 the [memoization](https://en.wikipedia.org/wiki/Memoization) function together with a fallback logic. For example:
 
 ```js
-var banknote = require('banknote');
+var banknotez = require('banknotez');
 var memoize = require('memoizee');
-var memoizedFormattingOptions = memoize(banknote.formattingForLocale);
-var defaultFormattingOptions = banknote.formattingForLocale('en-US');
+var memoizedFormattingOptions = memoize(banknotez.formattingForLocale);
+var defaultFormattingOptions = banknotez.formattingForLocale('en-US');
 
 // Express.js init here ...
 
@@ -69,7 +69,7 @@ app.get('/', function(req, res){
     } catch (e) {
         formattingOptions = defaultFormattingOptions;
     }
-    res.write(banknote.formatSubunitAmount(123456, formattingOptions));
+    res.write(banknotez.formatSubunitAmount(123456, formattingOptions));
     // "€1,234.56"
 });
 
@@ -77,11 +77,11 @@ app.get('/', function(req, res){
 
 #### Customizing Default Formatters
 
-With `banknote`, you can also customize any of the formatting options yourself. For example:
+With `banknotez`, you can also customize any of the formatting options yourself. For example:
 
 ```js
-var banknote = require('banknote');
-var formattingOptions = banknote.formattingForLocale('en-US');
+var banknotez = require('banknotez');
+var formattingOptions = banknotez.formattingForLocale('en-US');
 
 // disable "cents"
 formattingOptions.showDecimalIfWhole = false;
@@ -93,7 +93,7 @@ formattingOptions.currencyFormatter = function (symbol, formattedNumber, minus) 
     return minus + symbol + ' ' + formattedNumber;
 };
 
-console.log(banknote.formatSubunitAmount(123400, formattingOptions));
+console.log(banknotez.formatSubunitAmount(123400, formattingOptions));
 // "$1234"
 ```
 
@@ -166,16 +166,50 @@ var formattingOptions = {
 };
 ```
 
+## About This Fork
+
+This is a maintained fork of the original [banknote](https://github.com/zalando-incubator/banknote) library by Zalando. The original library is no longer actively maintained, so this fork was created to:
+
+- Continue providing updates and bug fixes
+- Maintain compatibility with newer Node.js versions
+- Keep the CLDR data up to date
+- Accept community contributions
+
+### Migration from Original Banknote
+
+If you're currently using the original `banknote` package, you can easily migrate to `banknotez`:
+
+```bash
+npm uninstall banknote
+npm install banknotez
+```
+
+Then update your imports:
+
+```js
+// Old
+var banknote = require('banknote');
+
+// New
+var banknotez = require('banknotez');
+```
+
+The API remains exactly the same, so no other code changes are needed.
+
 ### Contributions
 
-We welcome contributions to this project. Please keep in mind that we want to avoid feature overload, so if you’d like to help out please consider working on the following:
-- performance/speed
-- automating updates of new Unicode releases, or manually submitting pull requests with new Unicode
-- adding a continuous integration build
+We welcome contributions to this project! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details on how to contribute. We're particularly interested in:
+
+- Performance improvements
+- Bug fixes
+- Updating CLDR data to newer versions
+- Adding tests and improving test coverage
+- Documentation improvements
 
 ## License
 
-Copyright (c) 2015-2025 Zalando SE
+Copyright (c) 2015-2025 Zalando SE  
+Copyright (c) 2024 kulturkombinat-bunker
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
